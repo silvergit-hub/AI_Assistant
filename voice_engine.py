@@ -18,7 +18,7 @@ async def generate_voice(text):
     communicate = edge_tts.Communicate(
         text,
         voice,
-        rate="24000Hz",
+        rate="+10%",
         pitch="-2Hz"
     )
 
