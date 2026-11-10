@@ -9,15 +9,32 @@ load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 # Send message to Groq and get response
-def response(prompt):
+
+def response(prompt, base64_image):
+    base_prompt = "just give answer or variant.dont need explanation."
+
     response = client.chat.completions.create(
-        model="openai/gpt-oss-20b",
+        model="qwen/qwen3.8-27b",
+
         messages=[
             {
                 "role":"user",
-                "content": prompt
+                "content": [
+                    {
+                        "type": "text",
+                        "text": prompt + "\n" + base_prompt
+                    },
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": f"data:image/png;base64,{base64_image}"
+                        }
+                    }
+                ]
             }
-        ]
+        ],
+        max_completion_tokens=100
     )
     print("")
-    print("ChatGPT:",response.choices[0].message.content)
+    print("AI_Assistant:",response.choices[0].message.content)
+    return response.choices[0].message.content
