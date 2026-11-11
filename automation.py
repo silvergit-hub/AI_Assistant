@@ -15,7 +15,7 @@ def KeyListener():
     ExitProgram()
 
 def ProgramAutomation():
-    voice_engine.speak("i am thinking.Wait a minute...")
+    #voice_engine.speak("i am thinking.Wait a minute...")
     screenshot = pyautogui.screenshot()
     screenshot.save("Screenshots/quiz_screenshot.png")
     
@@ -25,7 +25,7 @@ def ProgramAutomation():
     
     
     answer = str(ai_engine.response("",encoded_image))
-    voice_engine.speak(answer)
+    #voice_engine.speak(answer)
 
     os.remove("Screenshots/quiz_screenshot.png")
 
